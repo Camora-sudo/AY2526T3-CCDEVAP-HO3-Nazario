@@ -22,6 +22,7 @@ function generateQuestion() {
     
     let display = document.getElementById("question");
     display.innerHTML = num1 + " " + operator + " " + num2;
+    document.getElementById("answer").value = "";
 }
 
 function checkAnswer() {
@@ -29,36 +30,33 @@ function checkAnswer() {
     let messageDiv = document.getElementById("message");
     let scoreDiv = document.getElementById("score");
 
-    let savedAnswer = correctAnswer; //save correct answer before generating next question
-
-    generateQuestion();
-
-    if (userAnswer === savedAnswer) {
+    if (userAnswer === correctAnswer) {
         score++;
         scoreDiv.innerHTML = score;
         messageDiv.innerHTML = "Correct!";
         messageDiv.style.color = "green";
     } else {
-        messageDiv.innerHTML = "Wrong! Correct answer was " + savedAnswer;
+        messageDiv.innerHTML = "Wrong! Correct answer was " + correctAnswer;
         messageDiv.style.color = "red";
     }
-
-    // Clear the input
-    document.getElementById("answer").value = "";
 
     // Check if player has won
     if (score >= 5) {
         document.getElementById("div-questions").style.display = "none";
         document.getElementById("div-success").style.display = "block";
     }
+    else{
+        generateQuestion();
+    }
 }   
 
 function playAgain() {
     score = 0;
-    document.getElementById("score").innerHTML = 0;
     document.getElementById("message").innerHTML = "";
     document.getElementById("div-questions").style.display = "block";
     document.getElementById("div-success").style.display = "none";
+    document.getElementById("score").innerHTML = score;
+    document.getElementById("message").innerHTML = "";
     generateQuestion();
 }
 
